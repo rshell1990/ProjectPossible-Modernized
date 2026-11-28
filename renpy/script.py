@@ -235,7 +235,11 @@ class Script:
             except Exception:
                 pass
 
-    def classify_script_files(self, dirlist, script_files, module_files):
+    @staticmethod
+    def _is_common_module(fn):
+        return fn.split("/", 1)[0].startswith("_")
+
+    def classify_script_files(self, dirlist, script_files, module_files, common=False):
         """
         Classify the files in dirlist as script or module files, or not script related.
         """
@@ -256,11 +260,19 @@ class Script:
                     continue
 
                 fn = fn[:-4]
-                target = script_files
+                if common and self._is_common_module(fn):
+                    target = module_files
+                    self.common_module_files.add((fn, dir))
+                else:
+                    target = script_files
 
             elif fn.endswith(".rpyc"):
                 fn = fn[:-5]
-                target = script_files
+                if common and self._is_common_module(fn):
+                    target = module_files
+                    self.common_module_files.add((fn, dir))
+                else:
+                    target = script_files
 
             elif fn.endswith(".rpym"):
                 if dir is None:
@@ -291,11 +303,13 @@ class Script:
 
         # Similar, but for modules:
         self.module_files = []
+        self.common_module_files = set()
 
         self.classify_script_files(
             renpy.loader.listdirfiles(common=True, game=False),
             self.common_script_files,
             self.module_files,
+            common=True,
         )
 
         self.classify_script_files(
@@ -456,7 +470,10 @@ class Script:
         fn, dir = files[0]
         initcode = []
 
-        self.load_appropriate_file(".rpymc", [".rpym"], dir, fn, initcode)
+        if (fn, dir) in self.common_module_files:
+            self.load_appropriate_file(".rpyc", [".rpy"], dir, fn, initcode)
+        else:
+            self.load_appropriate_file(".rpymc", [".rpym"], dir, fn, initcode)
 
         if renpy.parser.report_parse_errors():
             raise SystemExit(-1)

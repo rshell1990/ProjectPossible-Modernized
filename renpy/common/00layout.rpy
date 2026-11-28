@@ -135,15 +135,16 @@ init -1400 python hide:
     # these.
 
     @layout
-    def button(label,
-               type=None,
-               selected=False,
-               enabled=True,
-               clicked=None,
-               hovered=None,
-               unhovered=None,
-               index=None,
-               **properties):
+    def button(
+        label,
+        type=None,
+        selected=False,
+        enabled=True,
+        clicked=None,
+        hovered=None,
+        unhovered=None,
+        index=None,
+        **properties):
         """
         label - The label of this button. Will be translated if necessary.
         type - The type of this button. Used to generate the appropriate styles.
@@ -231,13 +232,13 @@ init -1400 python hide:
             else:
                 role = ""
 
-            ui.button(style=style.list_row[i%2],
-                      clicked=new_clicked,
-                      hovered=new_hovered,
-                      unhovered=new_unhovered,
-                      role=role,
-                      size_group=size_group,
-                      )
+            ui.button(
+                style=style.list_row[i % 2],
+                clicked=new_clicked,
+                hovered=new_hovered,
+                unhovered=new_unhovered,
+                role=role,
+                size_group=size_group)
 
             ui.hbox(style=style.list_row_box)
 
@@ -382,7 +383,10 @@ init -1400 python hide:
         config.preferences_hotspots = hotspots
 
     @layout
-    def imagemap_yesno_prompt(ground, idle, hover, hotspots, prompt_images={ }):
+    def imagemap_yesno_prompt(ground, idle, hover, hotspots, prompt_images=None):
+
+        if prompt_images is None:
+            prompt_images = { }
 
         renpy.load_module("_layout/imagemap_yesno_prompt")
 
@@ -393,8 +397,9 @@ init -1400 python hide:
         config.yesno_prompt_message_images = prompt_images
 
     @layout
-    def imagemap_load_save(ground, idle, hover, selected_idle, selected_hover,
-                           hotspots, variant=None):
+    def imagemap_load_save(
+        ground, idle, hover, selected_idle, selected_hover,
+        hotspots, variant=None):
 
         renpy.load_module("_layout/imagemap_load_save")
 

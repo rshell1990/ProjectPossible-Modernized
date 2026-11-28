@@ -264,9 +264,9 @@ init label _errorhandling:
 
     return
 
-# Invokes _errorhanding when this is first loaded.
-init:
-    call _errorhandling
+# Invokes _errorhandling when this is first loaded.
+init python:
+    renpy.call_in_new_context("_errorhandling")
 
 # Early hyperlink support.
 init python:

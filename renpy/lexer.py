@@ -1012,7 +1012,7 @@ class Lexer:
         runs of whitespace with multiple newlines are turned into a single
         newline.
 
-        This returns a list of (offset, string) pairs where offset is the 
+        This returns a list of (offset, string) pairs where offset is the
         paragraph's relative line number to the start of the triple_string.
         In the case of a raw string, this returns a simple string instead.
         """

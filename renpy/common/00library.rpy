@@ -1,10 +1,10 @@
 ﻿# This is kind of a catch-all file for things that are defined in the library,
 # but don't merit their own files.
 
-init 9999:
+init 9999 python:
     # Re-run the errorhandling setup, so we can adjust the styles to the new size
     # of the screen.
-    call _errorhandling
+    renpy.call_in_new_context("_errorhandling")
 
 init -1700 python:
 
@@ -231,23 +231,11 @@ init -1700 python:
 
             return
 
-        ### skip_indicator default
-        # (text) The style and placement of the skip indicator.
-
-        if config.skip_indicator is True:
-
-            if config.skipping:
-                ui.text(_(u"Skip Mode"), style='skip_indicator')
-
-            return
-
-        if not config.skip_indicator:
-            return
-
-        if not config.skipping:
-            return
-
-        ui.add(renpy.easy.displayable(config.skip_indicator))
+        if config.skip_indicator and config.skipping:
+            if not renpy.get_screen("_skip_indicator"):
+                renpy.show_screen("_skip_indicator", _transient=True)
+        elif renpy.get_screen("_skip_indicator"):
+            renpy.hide_screen("_skip_indicator")
 
     config.overlay_functions.append(_skip_indicator)
 
@@ -413,6 +401,14 @@ _scene_show_hide_transition
 
     del i
 
+screen _skip_indicator():
+    layer "overlay"
+
+    if config.skip_indicator is True:
+        text _("Skip Mode") style "skip_indicator"
+    elif config.skip_indicator:
+        add renpy.easy.displayable(config.skip_indicator)
+
 # After init, make some changes based on if config.developer is True.
 init 1700 python hide:
 
@@ -450,5 +446,8 @@ screen _ctc:
     add ctc
 
 # Creates the data structure that history is stored in.
-default _history = True
-default _history_list = [ ]
+init python:
+    if "_history" not in store.__dict__:
+        store._history = True
+    if "_history_list" not in store.__dict__:
+        store._history_list = [ ]

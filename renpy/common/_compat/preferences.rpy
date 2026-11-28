@@ -49,7 +49,6 @@ init python:
 
     def _prefs_screen_run(prefs_map, positions):
 
-
         _game_nav("prefs")
 
         if positions is not None:
@@ -104,8 +103,8 @@ init python:
             considered to be True.
 
             @param base: The base object on which the variable is
-               read from and set. This defaults to _preferences,
-               the user preferences object.
+                read from and set. This defaults to _preferences,
+                the user preferences object.
             """
 
             self.name = name
@@ -116,8 +115,11 @@ init python:
             config.all_preferences[name] = self
 
         def render_preference(self):
-            values = [ (name, val) for name, val, cond in self.values
-                       if cond is None or renpy.eval(cond) ]
+            values = [
+                (name, val)
+                for name, val, cond in self.values
+                if cond is None or renpy.eval(cond)
+                ]
 
             if not values:
                 return
@@ -212,10 +214,11 @@ init python:
 
                 _preferences.set_volume(self.mixer, v / 128.0)
 
-            ui.bar(128,
-                   int(_preferences.get_volume(self.mixer) * 128),
-                   changed=changed,
-                   style=style.prefs_volume_slider[self.name])
+            ui.bar(
+                128,
+                int(_preferences.get_volume(self.mixer) * 128),
+                changed=changed,
+                style=style.prefs_volume_slider[self.name])
 
             if sound:
                 def clicked():
@@ -277,10 +280,11 @@ init python:
             # (bar) The style that is applied to preference
             # sliders.
 
-            ui.bar(self.range,
-                   self.get(),
-                   changed=changed,
-                   style=style.prefs_slider[self.name])
+            ui.bar(
+                self.range,
+                self.get(),
+                changed=changed,
+                style=style.prefs_slider[self.name])
 
             ui.close()
 
@@ -292,9 +296,10 @@ init python:
         and decremented, when shown to the user.
         """
 
-        def __init__(self, name, field, minimum, maximum, delta,
-                     cond = "True", render = lambda x : str(x),
-                     base=_preferences):
+        def __init__(
+            self, name, field, minimum, maximum, delta,
+            cond="True", render=lambda x: str(x),
+            base=_preferences):
             """
             @param name: The name of this preference, that is presented
             to the user.
@@ -442,10 +447,7 @@ init python:
 
             ui.window(style=style.prefs_jump[self.name])
 
-            if eval(self.condition):
-                clicked=ui.jumps(self.target)
-            else:
-                clicked=None
+            clicked = ui.jumps(self.target) if eval(self.condition) else None
 
             _button_factory(self.name, 'prefs_jump', clicked=clicked)
 
@@ -576,11 +578,12 @@ init python hide:
 
     config.sample_voice = None
 
-    vp = _VolumePreference(u'Voice Volume',
-                           'voice',
-                           'config.has_voice',
-                           'config.sample_voice',
-                           2)
+    vp = _VolumePreference(
+        u'Voice Volume',
+        'voice',
+        'config.has_voice',
+        'config.sample_voice',
+        2)
 
     config.preferences['prefs_right'].insert(1, vp)
 

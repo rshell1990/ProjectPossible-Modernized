@@ -105,8 +105,11 @@
             return _preference_displayable(self)
 
         def visible_values(self):
-            return [ (name, val) for name, val, cond in self.values
-                     if cond is None or renpy.eval(cond) ]
+            return [
+                (name, val)
+                for name, val, cond in self.values
+                if cond is None or renpy.eval(cond)
+                ]
 
         def set_value(self, value):
             setattr(self.base, self.field, value)
@@ -310,26 +313,30 @@ init python hide:
 
     # Right
 
-    _VolumePreference(u"Music Volume",
-                      'music',
-                      'config.has_music')
+    _VolumePreference(
+        u"Music Volume",
+        'music',
+        'config.has_music')
 
-    _VolumePreference(u"Sound Volume",
-                      'sfx',
-                      'config.has_sound',
-                      'config.sample_sound',
-                      'sound')
+    _VolumePreference(
+        u"Sound Volume",
+        'sfx',
+        'config.has_sound',
+        'config.sample_sound',
+        'sound')
 
-    _VolumePreference(u'Voice Volume',
-                      'voice',
-                      'config.has_voice',
-                      'config.sample_voice',
-                      'voice')
+    _VolumePreference(
+        u'Voice Volume',
+        'voice',
+        'config.has_voice',
+        'config.sample_voice',
+        'voice')
 
-    _JumpPreference(u'Joystick...',
-                    'joystick_preferences_screen',
-                    'renpy.display.joystick.enabled or config.always_has_joystick',
-                    'config.has_joystick')
+    _JumpPreference(
+        u'Joystick...',
+        'joystick_preferences_screen',
+        'renpy.display.joystick.enabled or config.always_has_joystick',
+        'config.has_joystick')
 
 screen _classic_preferences(prefs_map):
 

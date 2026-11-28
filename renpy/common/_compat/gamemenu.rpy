@@ -74,7 +74,7 @@ init python:
         global _screen
         _screen = screen
 
-        ui.add(renpy.Keymap(toggle_fullscreen = renpy.toggle_fullscreen))
+        ui.add(renpy.Keymap(toggle_fullscreen=renpy.toggle_fullscreen))
         ui.add(renpy.Keymap(game_menu=ui.jumps("_noisy_return")))
 
         ui.window(style=style.gm_root[screen])
@@ -83,6 +83,7 @@ init python:
         if not screen:
             return
 
+        positions = config.game_menu_positions or { }
         if not config.game_menu_positions:
             ui.window(style='gm_nav_frame')
             ui.vbox(focus='gm_nav', style='gm_nav_vbox')
@@ -91,17 +92,14 @@ init python:
 
             disabled = False
 
-            if not eval(enabled):
-                disabled = True
+            disabled = not eval(enabled)
+            if disabled:
                 clicked = None
 
-            if config.game_menu_positions:
-                kwargs = config.game_menu_positions.get(label, { })
-            else:
-                kwargs = { }
+            kwargs = positions.get(label, { })
 
             _button_factory(label, "gm_nav",
-                            selected=(key==screen),
+                            selected=(key == screen),
                             disabled=disabled,
                             clicked=clicked,
                             properties=kwargs)
@@ -113,22 +111,21 @@ init python:
     # user.  It suppresses all of the underlays and overlays.
     def _game_interact():
 
-        return ui.interact(suppress_underlay=True,
-                           suppress_overlay=True,
-                           mouse="gamemenu")
+        return ui.interact(
+            suppress_underlay=True,
+            suppress_overlay=True,
+            mouse="gamemenu")
 
 
     # This renders a slot with a file in it, in the file picker.
     def _render_savefile(index, name, filename, extra_info, screenshot, mtime, newest, clickable, **positions):
 
-        if clickable:
-            clicked = ui.returns(("return", (filename, True)))
-        else:
-            clicked = None
+        clicked = ui.returns(("return", (filename, True))) if clickable else None
 
-        ui.button(style=style.file_picker_entry[index],
-                  clicked=clicked,
-                  **positions)
+        ui.button(
+            style=style.file_picker_entry[index],
+            clicked=clicked,
+            **positions)
 
         ui.hbox(style=style.file_picker_entry_box[index])
 
@@ -143,7 +140,7 @@ init python:
 
         s = config.file_entry_format % dict(
             time=renpy.time.strftime(config.time_format,
-                                     renpy.time.localtime(mtime)),
+                renpy.time.localtime(mtime)),
             save_name=extra_info)
 
         ui.text(s, style=style.file_picker_extra_info[index])
@@ -153,23 +150,20 @@ init python:
     # This renders an empty slot in the file picker.
     def _render_new_slot(index, name, filename, clickable, **positions):
 
-        if clickable:
-            clicked=ui.returns(("return", (filename, False)))
-            enable_hover = True
-        else:
-            clicked = None
-            enable_hover = True
+        clicked = ui.returns(("return", (filename, False))) if clickable else None
 
-        ui.button(style=style.file_picker_entry[index],
-                  clicked=clicked,
-                  enable_hover=enable_hover,
-                  **positions)
+        ui.button(
+            style=style.file_picker_entry[index],
+            clicked=clicked,
+            enable_hover=True,
+            **positions)
 
         ui.hbox(style=style.file_picker_entry_box[index])
 
         if not config.disable_thumbnails:
-            ui.null(width=config.thumbnail_width,
-                    height=config.thumbnail_height)
+            ui.null(
+                width=config.thumbnail_width,
+                height=config.thumbnail_height)
 
 
         ui.text(name + ". ", style=style.file_picker_old[index])
@@ -356,14 +350,16 @@ init python:
                     clickable = not save or not ro
 
                     extra_info, screenshot, mtime = save_info[filename]
-                    _render_savefile(offset, name, filename, extra_info, screenshot,
-                                     mtime, newest == filename, clickable, **place)
+                    _render_savefile(
+                        offset, name, filename, extra_info, screenshot,
+                        mtime, newest == filename, clickable, **place)
 
             if not config.file_picker_positions:
-                ui.grid(config.file_page_cols,
-                        config.file_page_rows,
-                        style='file_picker_grid',
-                        transpose=True) # slots
+                ui.grid(
+                    config.file_page_cols,
+                    config.file_page_rows,
+                    style='file_picker_grid',
+                    transpose=True) # slots
 
             for i, (filename, name, ro) in enumerate(_file_picker_page_files(fpp)):
                 entry(name, filename, i, ro)
@@ -415,33 +411,32 @@ init python:
         ui.close()
         ui.close()
 
-        rv =  _game_interact()
+        rv = _game_interact()
         renpy.transition(config.intra_transition)
         return rv
 
     config.old_names["Are you sure you want to quit?"] = "Are you sure you want to quit the game?"
 
-    def _quit_prompt(screen="quit"):
-
+    def _compat_prompt(screen, message, action):
         def prompt():
-            return _yesno_prompt(screen, u"Are you sure you want to quit?")
+            return _yesno_prompt(screen, message)
 
         if renpy.invoke_in_new_context(prompt):
-            renpy.quit()
-        else:
-            return
+            action()
+
+    def _quit_prompt(screen="quit"):
+        _compat_prompt(
+            screen,
+            u"Are you sure you want to quit?",
+            renpy.quit)
 
     config.old_names["Are you sure you want to return to the main menu?\nThis will lose unsaved progress."] = "Are you sure you want to return to the main menu?\nThis will end your game."
 
     def _mainmenu_prompt(screen="mainmenu"):
-
-        def prompt():
-            return _yesno_prompt(screen, u"Are you sure you want to return to the main menu?\nThis will lose unsaved progress.")
-
-        if renpy.invoke_in_new_context(prompt):
-            renpy.full_restart(transition=config.game_main_transition)
-        else:
-            return
+        _compat_prompt(
+            screen,
+            u"Are you sure you want to return to the main menu?\nThis will lose unsaved progress.",
+            lambda: renpy.full_restart(transition=config.game_main_transition))
 
 label _compat_confirm_quit:
     $ _quit_prompt(None)

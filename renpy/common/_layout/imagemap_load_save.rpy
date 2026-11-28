@@ -66,8 +66,9 @@
             keymap={ "save_delete" : Return(("unlink", name)) })
 
         s = name + ". " + config.file_entry_format % dict(
-            time=time.strftime(config.time_format,
-                               time.localtime(mtime)),
+            time=time.strftime(
+                config.time_format,
+                time.localtime(mtime)),
             save_name=extra_info)
 
         thumbnail = None if config.disable_thumbnails else screenshot

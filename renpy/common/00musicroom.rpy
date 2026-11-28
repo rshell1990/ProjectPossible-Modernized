@@ -117,7 +117,7 @@ init -1500 python:
 
         def get_sensitive(self):
             return renpy.music.get_playing(self.mr.channel)
-        
+
         def periodic(self, st):
             self.mr.periodic(st)
 

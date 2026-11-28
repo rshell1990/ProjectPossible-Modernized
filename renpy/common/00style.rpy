@@ -8,7 +8,7 @@ init -1800 python:
     style.default = Style(None)
     style.empty = Style(None)
 
-    # Fix up some styles originally defined in _errorhandling.rpym.
+    # Fix up some styles originally defined in _errorhandling.rpy.
     style.image = Style(style.default)
     style.fixed = Style(style.default)
 

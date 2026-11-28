@@ -728,9 +728,10 @@ init -1110 python hide:
 init -1110 python:
 
     def __AWTBox(colour):
-        base_image = im.MatrixColor("_theme_awt/frame.png", im.matrix.opacity(0.45))
-        colour_tint = im.MatrixColor("_theme_awt/frame.png", im.matrix.colorize(colour, colour))
-        colour_tint = im.MatrixColor(colour_tint, im.matrix.opacity(0.4))
+        base_image = Transform("_theme_awt/frame.png", matrixcolor=OpacityMatrix(0.45))
+        colour_tint = Transform(
+            Transform("_theme_awt/frame.png", matrixcolor=ColorizeMatrix(colour, colour)),
+            matrixcolor=OpacityMatrix(0.4))
         frame_image = im.Composite(
                                         (220, 147),
                                         (0, 0), base_image,
@@ -742,13 +743,15 @@ init -1110 python:
 
     def __AWTButton(image, colour, highlight, low_sat=False):
         base_image = "_theme_awt/" + image + ".png"
-        colour_tint = im.MatrixColor("_theme_awt/" + image + ".png", im.matrix.colorize(colour, colour))
+        colour_tint = Transform(
+            "_theme_awt/" + image + ".png",
+            matrixcolor=ColorizeMatrix(colour, colour))
         opacity = 0.5
         if highlight:
             opacity = 0.3
         if low_sat:
             opacity = opacity * 0.4
-        colour_tint = im.MatrixColor(colour_tint, im.matrix.opacity(opacity))
+        colour_tint = Transform(colour_tint, matrixcolor=OpacityMatrix(opacity))
         if highlight:
             button_image = im.Composite(
                                             (203, 47),
@@ -857,8 +860,9 @@ init -1110 python hide:
 
         def set_radio_style(s, colour):
 
-            selected = im.MatrixColor("_theme_awt/radio_base.png", im.matrix.colorize(colour, colour))
-            selected = im.MatrixColor(selected, im.matrix.opacity(0.75))
+            selected = Transform(
+                Transform("_theme_awt/radio_base.png", matrixcolor=ColorizeMatrix(colour, colour)),
+                matrixcolor=OpacityMatrix(0.75))
             selected = im.Composite( (17, 18),
                                                 (0, 0), "_theme_awt/radio_unselected.png",
                                                 (0, 0), "_theme_awt/radio_base.png",
@@ -866,8 +870,9 @@ init -1110 python hide:
                                                 (0, 0), "_theme_awt/radio_base_overlay.png"
                                                 )
 
-            hover = im.MatrixColor("_theme_awt/radio_base.png", im.matrix.colorize(colour, colour))
-            hover = im.MatrixColor(hover, im.matrix.opacity(0.75))
+            hover = Transform(
+                Transform("_theme_awt/radio_base.png", matrixcolor=ColorizeMatrix(colour, colour)),
+                matrixcolor=OpacityMatrix(0.75))
             hover = im.Composite( (17, 18),
                                                 (0, 0), "_theme_awt/radio_unselected.png",
                                                 (0, 0), "_theme_awt/radio_base.png",
@@ -1004,8 +1009,9 @@ init -1110 python hide:
         theme.clear_bars()
 
         def img(name, colour, width, height, x, y):
-            i = im.MatrixColor("_theme_awt/" + name + ".png", im.matrix.colorize(colour, colour))
-            i = im.MatrixColor(i, im.matrix.opacity(0.5))
+            i = Transform(
+                Transform("_theme_awt/" + name + ".png", matrixcolor=ColorizeMatrix(colour, colour)),
+                matrixcolor=OpacityMatrix(0.5))
             i = im.Composite(
                 (width, height),
                 (0, 0), "_theme_awt/" + name + ".png",
@@ -1016,8 +1022,9 @@ init -1110 python hide:
             return i
 
         def himg(name, colour, width, height, x, y):
-            i = im.MatrixColor("_theme_awt/" + name + ".png", im.matrix.colorize(colour, colour))
-            i = im.MatrixColor(i, im.matrix.opacity(0.5))
+            i = Transform(
+                Transform("_theme_awt/" + name + ".png", matrixcolor=ColorizeMatrix(colour, colour)),
+                matrixcolor=OpacityMatrix(0.5))
             i = im.Composite(
                 (width, height),
                 (0, 0), "_theme_awt/" + name + ".png",

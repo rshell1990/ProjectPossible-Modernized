@@ -1,36 +1,36 @@
-2026-11-26 17:55:43 UTC
+2026-11-28 23:31:53 UTC
 Windows-11-10.0.26300-SP0
 Ren'Py 8.6.2.26112305
 
-Early init took 92 ms
-Loading error handling took 86 ms
-Loading script took 2799 ms
-Loading save slot metadata took 46 ms
-Loading persistent took 2 ms
+Early init took 69 ms
+Loading error handling took 72 ms
+Loading script took 2481 ms
+Loading save slot metadata took 38 ms
+Loading persistent took 1 ms
 Set script version to: (7, 4, 11)
- - Init at game/events/_repeats/gallery.rpy:1 took 9634 ms.
- - Init at game/events/_repeats/menu_gallery.rpy:3 took 10103 ms.
-Running init code took 19939 ms
-Loading analysis data took 22 ms
+ - Init at game/events/_repeats/gallery.rpy:1 took 8986 ms.
+ - Init at game/events/_repeats/menu_gallery.rpy:3 took 9171 ms.
+Running init code took 18309 ms
+Loading analysis data took 12 ms
 Analyze and compile ATL took 61 ms
-Reloading save slot metadata took 13 ms
-Dump and make backups took 170 ms
-Cleaning cache took 2 ms
+Reloading save slot metadata took 12 ms
+Dump and make backups took 0 ms
+Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 204 ms
+Initial gc took 114 ms
 nvdrs: Loaded, about to disable thread optimizations.
 nvdrs: b"Couldn't load nvlib." (can be ignored)
-Creating interface object took 17 ms
-Init translation took 2 ms
+Creating interface object took 2 ms
+Init translation took 1 ms
 Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 24 ms
-Save screen analysis took 18 ms
-Save pyanalysis took 19 ms
-Save bytecode took 94 ms
-Running _start took 8 ms
+Load screen analysis took 11 ms
+Analyze screens took 1 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 4 ms
 Failed to get Prism default voice for UIA: Prism could not get the current voice for UIA.
-Interface start took 862 ms
+Interface start took 790 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1600, 900)
@@ -46,172 +46,6 @@ Emitting shaders as GLSL 330.
 Screen sizes: virtual=(1920, 1080) physical=(1419, 798) drawable=(1419, 798)
 Maximum texture size: 4096x4096
 i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-shego3bthumb exists: False
-shego3a_1 exists: False
-kim5ai_1 exists: False
-kim5aithumb exists: False
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-shego3bthumb exists: False
-shego3a_1 exists: False
-kim5ai_1 exists: False
-kim5aithumb exists: False
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-i'm in here
-shego3bthumb exists: False
-shego3a_1 exists: False
-kim5ai_1 exists: False
-kim5aithumb exists: False
 i'm in here
 i'm in here
 i'm in here

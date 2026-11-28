@@ -1,5 +1,9 @@
 ﻿init -1500 python:
 
+    def _proxy_action_methods(target, action, methods):
+        for method in methods:
+            setattr(target, method, getattr(action, method, None))
+
     @renpy.pure
     class InvertSelected(Action, DictEquality):
         """
@@ -12,25 +16,16 @@
         def __init__(self, action):
             self.action = action
 
-            try:
-                self.alt = action.alt
-            except Exception:
-                pass
+            _proxy_action_methods(
+                self,
+                action,
+                ("get_sensitive", "get_tooltip", "get_mouse", "periodic", "unhovered", "predict", "alt"))
 
         def __call__(self):
-            return self.action.__call__()
+            return self.action()
 
         def get_selected(self):
             return not self.action.get_selected()
-
-        def get_sensitive(self):
-            return self.action.get_sensitive()
-
-        def periodic(self, st):
-            return self.action.periodic(st)
-
-        def predict(self):
-            self.action.predict()
 
     @renpy.pure
     def If(expression, true=None, false=None):
@@ -43,10 +38,7 @@
         a button to be disabled.
         """
 
-        if expression:
-            return true
-        else:
-            return false
+        return true if expression else false
 
 
     class _ActionList(Action, DictEquality):
@@ -108,8 +100,10 @@
             self.expression = expression
 
             if isinstance(expression, Action):
-                for i in ("get_selected", "get_sensitive", "get_tooltip", "get_mouse", "periodic", "unhovered", "alt"):
-                    setattr(self, i, getattr(expression, i, None))
+                _proxy_action_methods(
+                    self,
+                    expression,
+                    ("get_selected", "get_sensitive", "get_tooltip", "get_mouse", "periodic", "unhovered", "alt"))
 
         def __call__(self):
             if isinstance(self.expression, Action):
@@ -145,8 +139,10 @@
             self.expression = expression
 
             if isinstance(expression, Action):
-                for i in ("get_selected", "get_sensitive", "get_tooltip", "get_mouse", "periodic", "unhovered", "alt"):
-                    setattr(self, i, getattr(expression, i, None))
+                _proxy_action_methods(
+                    self,
+                    expression,
+                    ("get_selected", "get_sensitive", "get_tooltip", "get_mouse", "periodic", "unhovered", "alt"))
 
         def __call__(self):
             if isinstance(self.expression, Action):
@@ -328,28 +324,19 @@
         return renpy.display.focus.get_tooltip(screen, last)
 
 
-    class __TooltipAction(Action, FieldEquality):
-
-        identity_fields = [ "tooltip", "value" ]
-
+    class __TooltipAction(Function):
         def __init__(self, tooltip, value):
             self.tooltip = tooltip
             self.value = value
-
-        def __call__(self):
-            if self.tooltip.value != self.value:
-                self.tooltip.value = self.value
-                renpy.restart_interaction()
+            super().__init__(tooltip._set_value, value, _update_screens=False)
 
         def unhovered(self):
-            if self.tooltip.value != self.tooltip.default:
-                self.tooltip.value = self.tooltip.default
-                renpy.restart_interaction()
+            self.tooltip._set_value(self.tooltip.default)
 
     _m1_00screen__TooltipAction = __TooltipAction
 
 
-    class Tooltip(object):
+    class Tooltip:
         """
         :doc: tooltips class
 
@@ -366,6 +353,14 @@
             self.value = default
             self.default = default
 
+        def _set_value(self, value):
+            if self.value == value:
+                return False
+
+            self.value = value
+            renpy.restart_interaction()
+            return True
+
         def Action(self, value):
             """
             :doc: tooltips method
@@ -380,6 +375,8 @@
             return __TooltipAction(self, value)
 
         action = Action
+
+    _m1_00screen__Tooltip = Tooltip
 
 
     #########################################################################
@@ -471,9 +468,9 @@
             has not been seen in any playthrough.
         """
 
-        def __init__(self, label, scope={}, locked=None):
+        def __init__(self, label, scope=None, locked=None):
             self.label = label
-            self.scope = scope
+            self.scope = { } if scope is None else scope
             self.locked = locked
 
         def __call__(self):
@@ -979,8 +976,7 @@
             self.s = s
 
         def __call__(self):
-            import pygame.scrap
-            pygame.scrap.put(pygame.SCRAP_TEXT, self.s.encode("utf-8"))
+            renpy.put_clipboard_text(self.s)
 
     @renpy.pure
     class EditFile(Action):

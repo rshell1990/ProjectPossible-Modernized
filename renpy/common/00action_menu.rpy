@@ -38,7 +38,7 @@
 
         This can also be used to show user-defined menu screens. For
         example, if one has a "stats" screen defined, one can
-        show it as part of the game menu using:
+        show as part of the game menu using:
 
         * ShowMenu("stats")
 
@@ -352,9 +352,9 @@
             following way:
 
             * If a label with this name exists, the label is called in
-              a new context.
+            a new context.
             * Otherwise, this is interpreted as giving the name of a file
-              that should be opened in a web browser.
+            that should be opened in a web browser.
 
             If `help` is None, :var:`config.help` is used as the default
             value. If it is also None, the :var:`config.help_screen` screen

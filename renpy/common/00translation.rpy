@@ -8,13 +8,15 @@ screen _translation_info():
 
     python:
         identifier = renpy.get_translation_identifier()
-        copy = None
+        copy_action = None
 
         if identifier:
-            copy = (SetScreenVariable("show_copy", True),
-                    Function(renpy.pygame.scrap.put,
-                             renpy.pygame.scrap.SCRAP_TEXT,
-                             identifier.encode("utf8")))
+            copy_action = (
+                SetScreenVariable("show_copy", True),
+                Function(
+                    renpy.pygame.scrap.put,
+                    renpy.pygame.scrap.SCRAP_TEXT,
+                    identifier.encode("utf8")))
 
 
         tl = renpy.get_translation_info()
@@ -40,7 +42,7 @@ screen _translation_info():
             null height gui._scale(7)
 
             textbutton _("Translation identifier: [identifier]"):
-                action copy
+                action copy_action
                 padding (0, 0)
                 text_color "#fff"
                 text_hover_color "#bdf"

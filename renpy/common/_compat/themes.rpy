@@ -66,9 +66,9 @@ init -1100:
 
         def OneOrTwoColor(image, color):
             if len(color) == 2:
-                return im.Twocolor(image, color[0], color[1])
+                return Transform(image, matrixcolor=ColorizeMatrix(color[1], color[0]))
             else:
-                return im.Twocolor(image, color, color)
+                return Transform(image, matrixcolor=ColorizeMatrix(color, color))
 
         theme.OneOrTwoColor = OneOrTwoColor
 

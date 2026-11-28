@@ -88,7 +88,7 @@ init -1400 python:
     _ease_time_warp = _warper.ease
 
     # This defines a family of move transitions, using the old-style methods.
-    def move_transitions(prefix, delay, time_warp=None, in_time_warp=None, out_time_warp=None, old=False, layers=[ 'master' ], **kwargs):
+    def move_transitions(prefix, delay, time_warp=None, in_time_warp=None, out_time_warp=None, old=False, layers=None, **kwargs):
         r"""
         :doc: transition_family
 
@@ -138,6 +138,9 @@ init -1400 python:
             init python:
                 define.move_transitions("move", 0.5)
         """
+
+        if layers is None:
+            layers = [ "master" ]
 
         moves = {
             "" : MoveTransition(
@@ -223,7 +226,10 @@ init -1400 python:
         for k, v in moves.items():
             setattr(store, prefix + k, v)
 
-    def old_move_transitions(prefix, delay, time_warp=None, in_time_warp=None, out_time_warp=None, old=False, layers=[ 'master' ], **kwargs):
+    def old_move_transitions(prefix, delay, time_warp=None, in_time_warp=None, out_time_warp=None, old=False, layers=None, **kwargs):
+        if layers is None:
+            layers = [ "master" ]
+
         moves = {
             "" : MoveTransition(
                 delay,

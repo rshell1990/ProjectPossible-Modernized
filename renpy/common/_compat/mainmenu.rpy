@@ -22,14 +22,14 @@ label _library_main_menu:
 
     python hide:
 
-        ui.add(renpy.Keymap(toggle_fullscreen = renpy.toggle_fullscreen))
+        children = [ renpy.Keymap(toggle_fullscreen=renpy.toggle_fullscreen) ]
 
-        ui.window(style='mm_root')
-        ui.null()
+        children.append(renpy.display.layout.Window(renpy.display.layout.Null(), style='mm_root'))
 
-        if not config.main_menu_positions:
-            ui.window(style='mm_menu_frame')
-            ui.vbox(style='mm_menu_frame_vbox')
+        menu = renpy.display.layout.MultiBox(
+            layout="vertical" if not config.main_menu_positions else "fixed",
+            style=None if config.main_menu_positions else 'mm_menu_frame_vbox')
+        renpy.ui.stack.append(renpy.ui.Many(menu, False, None))
 
         for i, (text, clicked, enabled) in enumerate(config.main_menu):
 
@@ -50,10 +50,19 @@ label _library_main_menu:
             _button_factory(text, "mm", clicked=clicked, disabled=disabled, properties=kwargs)
 
         if not config.main_menu_positions:
-            ui.close()
+            renpy.ui.stack.pop()
+            children.append(renpy.display.layout.Window(menu, style='mm_menu_frame'))
+        else:
+            renpy.ui.stack.pop()
+            children.append(menu)
 
-        store._result = ui.interact(suppress_overlay=True,
-                                    suppress_underlay=True,
-                                    mouse="mainmenu")
+        root = renpy.display.layout.MultiBox(layout="fixed")
+        for child in children:
+            root.add(child)
+        renpy.ui.implicit_add(root)
+        store._result = ui.interact(
+            suppress_overlay=True,
+            suppress_underlay=True,
+            mouse="mainmenu")
 
     jump _main_menu

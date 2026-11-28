@@ -57,8 +57,8 @@
                 hover = config.navigation_hover
 
             items.append({
-                "idle": LiveCrop((x0, y0, x1-x0, y1-y0), idle),
-                "hover": LiveCrop((x0, y0, x1-x0, y1-y0), hover),
+                "idle": Crop((x0, y0, x1 - x0, y1 - y0), idle),
+                "hover": Crop((x0, y0, x1 - x0, y1 - y0), hover),
                 "x": x0,
                 "y": y0,
                 "action": act,

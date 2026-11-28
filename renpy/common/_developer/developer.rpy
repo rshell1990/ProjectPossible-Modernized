@@ -145,7 +145,7 @@ label _image_attributes:
 
     call _enter_game_menu
 
-    call screen _image_attributes
+    $ renpy.call_screen("_image_attributes")
 
     return
 
@@ -240,7 +240,7 @@ label _variable_viewer:
         entries.sort(key=lambda e : e[0])
 
         renpy.call_screen("_variable_viewer", _("Variable Viewer"),
-                          all_entries=entries, deleted_entries=deleted_entries)
+            all_entries=entries, deleted_entries=deleted_entries)
 
     return
 
@@ -272,7 +272,7 @@ label _persistent_viewer:
         entries.sort(key=lambda e : e[0])
 
         renpy.call_screen("_variable_viewer", _("Persistent Viewer"),
-                          all_entries=entries, deleted_entries=None)
+            all_entries=entries, deleted_entries=None)
 
     return
 
@@ -404,7 +404,7 @@ screen _image_location_picker_image(image_name):
 screen _image_location_picker(image_files):
     layer config.interface_layer
 
-    default filter = ""
+    default filter_text = ""
 
     frame:
         style_prefix ""
@@ -417,7 +417,7 @@ screen _image_location_picker(image_files):
 
             hbox:
                 text _("Type to filter: ")
-                input value ScreenVariableInputValue("filter")
+                input value ScreenVariableInputValue("filter_text")
 
         viewport:
             xfill True
@@ -427,7 +427,7 @@ screen _image_location_picker(image_files):
 
             has vbox
 
-            for fn in [ i for i in image_files if filter.lower() in i.lower() ]:
+            for fn in [ i for i in image_files if filter_text.lower() in i.lower() ]:
 
                 textbutton "[fn!q]":
                     action Return(fn)
@@ -571,12 +571,12 @@ screen _filename_and_line():
     style_prefix ""
 
     # Should help be shown?
-    default help = True
+    default show_help = True
 
     # The filename and line to show.
     $ filename, line = renpy.get_filename_line()
 
-    timer 3 action SetScreenVariable("help", False)
+    timer 3 action SetScreenVariable("show_help", False)
 
     drag:
         draggable True
@@ -601,7 +601,7 @@ screen _filename_and_line():
 
                 action EditFile(filename, line)
 
-            if help:
+            if show_help:
                 null height 10
 
                 text _("Click to open in editor."):

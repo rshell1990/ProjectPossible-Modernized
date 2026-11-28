@@ -493,10 +493,9 @@ label _hide_windows:
     if _windows_hidden:
         return
 
-    if renpy.has_label("hide_windows"):
-        call hide_windows
-        if _return:
-            return
+    $ hide_windows_result = renpy.has_label("hide_windows") and renpy.call_in_new_context("hide_windows")
+    if hide_windows_result:
+        return
 
     python:
         _windows_hidden = True
@@ -529,21 +528,11 @@ label _save_reload_game:
         for i in config.bottom_layers + config.layers + config.top_layers:
             renpy.scene(layer=i)
 
-        ui.add(Solid((0, 0, 0, 255)))
-        ui.text("Saving game...",
-                size=32, xalign=0.5, yalign=0.5, color="#fff", style="_text")
-
-        ui.pausebehavior(0)
-        ui.interact(suppress_overlay=True, suppress_underlay=True)
+        renpy.call_screen("_reload_progress", message="Saving game...")
 
         renpy.save("_reload-1", "reload save game")
 
-        ui.add(Solid((0, 0, 0, 255)))
-        ui.text("Reloading script...",
-                size=32, xalign=0.5, yalign=0.5, color="#fff", style="_text")
-
-        ui.pausebehavior(0)
-        ui.interact(suppress_overlay=True, suppress_underlay=True)
+        renpy.call_screen("_reload_progress", message="Reloading script...")
 
         renpy.utter_restart()
 
@@ -572,12 +561,7 @@ label _load_reload_game:
             for i in config.bottom_layers + config.layers + config.top_layers:
                 renpy.scene(layer=i)
 
-            ui.add(Solid((0, 0, 0, 255)))
-            ui.text("Reloading game...",
-                    size=32, xalign=0.5, yalign=0.5, color="#fff", style="_text")
-
-            ui.pausebehavior(0)
-            ui.interact(suppress_underlay=True, suppress_overlay=True)
+            renpy.call_screen("_reload_progress", message="Reloading game...")
 
             renpy.load(renpy.session["_reload_slot"])
 
@@ -587,3 +571,15 @@ label _load_reload_game:
             del renpy.session["_reload_slot"]
 
     return
+
+
+screen _reload_progress(message):
+    modal True
+    add Solid((0, 0, 0, 255))
+    text message:
+        size 32
+        xalign 0.5
+        yalign 0.5
+        color "#fff"
+        style "_text"
+    timer 0.01 action Return()

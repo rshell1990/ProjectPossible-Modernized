@@ -190,7 +190,7 @@ init -1500 python:
 
     config.hyperlink_protocol = "call_in_new_context"
 
-    # Hyperlink functions. Duplicated in _errorhandling.rpym.
+    # Hyperlink functions. Duplicated in _errorhandling.rpy.
     def hyperlink_styler(target):
         return style.hyperlink_text
 

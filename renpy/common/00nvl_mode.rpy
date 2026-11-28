@@ -181,7 +181,7 @@ init -1500 python:
 
     def nvl_show_core(who=None, what=None, multiple=None):
 
-         # Screen version.
+        # Screen version.
         if renpy.has_screen("nvl"):
             return __nvl_show_screen("nvl", items=[ ])
 
@@ -306,10 +306,11 @@ init -1500 python:
         page_ctc = None
         page_ctc_position = None
 
-        def __init__(self,
-                     who=renpy.character.NotSet,
-                     kind=None,
-                     **properties):
+        def __init__(
+            self,
+            who=renpy.character.NotSet,
+            kind=None,
+            **properties):
 
             if kind is None:
                 kind = store.nvl
@@ -532,16 +533,17 @@ init -1500 python:
 
             who, what, kw = i
             kw = dict(kw)
-            kw.setdefault("show_say_vbox_properties",  { 'box_layout' : 'horizontal' }),
+            kw.setdefault("show_say_vbox_properties", { "box_layout": "horizontal" })
             rv = renpy.show_display_say(who, what, **kw)
 
-        renpy.display_menu(items, interact=False,
-                           window_style=__s(style.nvl_menu_window),
-                           choice_style=__s(style.nvl_menu_choice),
-                           choice_chosen_style=__s(style.nvl_menu_choice_chosen),
-                           choice_button_style=__s(style.nvl_menu_choice_button),
-                           choice_chosen_button_style=__s(style.nvl_menu_choice_chosen_button),
-                           )
+        renpy.display_menu(
+            items,
+            interact=False,
+            window_style=__s(style.nvl_menu_window),
+            choice_style=__s(style.nvl_menu_choice),
+            choice_chosen_style=__s(style.nvl_menu_choice_chosen),
+            choice_button_style=__s(style.nvl_menu_choice_button),
+            choice_chosen_button_style=__s(style.nvl_menu_choice_chosen_button))
 
         ui.close()
 
@@ -596,17 +598,19 @@ python early hide:
     def execute_nvl_hide(trans):
         nvl_hide(eval(trans))
 
-    renpy.statements.register("nvl show",
-                              parse=parse_nvl_show_hide,
-                              execute=execute_nvl_show,
-                              lint=lint_nvl_show_hide,
-                              strict_expression=True)
+    renpy.statements.register(
+        "nvl show",
+        parse=parse_nvl_show_hide,
+        execute=execute_nvl_show,
+        lint=lint_nvl_show_hide,
+        strict_expression=True)
 
-    renpy.statements.register("nvl hide",
-                              parse=parse_nvl_show_hide,
-                              execute=execute_nvl_hide,
-                              lint=lint_nvl_show_hide,
-                              strict_expression=True)
+    renpy.statements.register(
+        "nvl hide",
+        parse=parse_nvl_show_hide,
+        execute=execute_nvl_hide,
+        lint=lint_nvl_show_hide,
+        strict_expression=True)
 
     def parse_nvl_clear(l):
         if not l.eol():
@@ -620,10 +624,11 @@ python early hide:
     def scry_nvl_clear(parse, scry):
         scry.nvl_clear = True
 
-    renpy.statements.register('nvl clear',
-                              parse=parse_nvl_clear,
-                              execute=execute_nvl_clear,
-                              warp=lambda parse: True,
-                              scry=scry_nvl_clear,
-                              translatable=True,
-                              strict_expression=True)
+    renpy.statements.register(
+        "nvl clear",
+        parse=parse_nvl_clear,
+        execute=execute_nvl_clear,
+        warp=lambda parse: True,
+        scry=scry_nvl_clear,
+        translatable=True,
+        strict_expression=True)

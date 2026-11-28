@@ -55,10 +55,13 @@
 
                     self.button(name, act, screen == screen_)
 
-        def button(self, name, clicked, selected, keymap={}):
+        def button(self, name, clicked, selected, keymap=None):
 
             if name not in self.hotspots:
                 return None
+
+            if keymap is None:
+                keymap = { }
 
             self.remaining_hotspots.discard(name)
 
@@ -75,8 +78,8 @@
                 hover = self.hover
 
             self.buttons.append({
-                "idle": LiveCrop((x1, y1, (x2 - x1), (y2 - y1)), idle),
-                "hover": LiveCrop((x1, y1, (x2 - x1), (y2 - y1)), hover),
+                "idle": Crop((x1, y1, x2 - x1, y2 - y1), idle),
+                "hover": Crop((x1, y1, x2 - x1, y2 - y1), hover),
                 "x": x1,
                 "y": y1,
                 "action": clicked,
@@ -99,10 +102,10 @@
                 "range": range,
                 "value": value,
                 "changed": changed,
-                "left_bar": LiveCrop((x1, y1, (x2 - x1), (y2 - y1)), self.selected_idle),
-                "right_bar": LiveCrop((x1, y1, (x2 - x1), (y2 - y1)), self.idle),
-                "hover_left_bar": LiveCrop((x1, y1, (x2 - x1), (y2 - y1)), self.selected_hover),
-                "hover_right_bar": LiveCrop((x1, y1, (x2 - x1), (y2 - y1)), self.hover),
+                "left_bar": Crop((x1, y1, x2 - x1, y2 - y1), self.selected_idle),
+                "right_bar": Crop((x1, y1, x2 - x1, y2 - y1), self.idle),
+                "hover_left_bar": Crop((x1, y1, x2 - x1, y2 - y1), self.selected_hover),
+                "hover_right_bar": Crop((x1, y1, x2 - x1, y2 - y1), self.hover),
                 "x": x1,
                 "y": y1,
                 "width": x2 - x1,

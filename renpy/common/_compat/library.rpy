@@ -12,14 +12,15 @@
         config.button_text_properties = { }
         config.label_properties = { }
 
-        def _button_factory(label,
-                            type=None,
-                            selected=None,
-                            disabled=False,
-                            clicked=None,
-                            properties={},
-                            index=None,
-                            **props):
+        def _button_factory(
+            label,
+            type=None,
+            selected=None,
+            disabled=False,
+            clicked=None,
+            properties=None,
+            index=None,
+            **props):
             """
             This function is called to create the various buttons used
             in the game menu. By overriding this function, one can
@@ -42,6 +43,9 @@
             @param properties: Addtional layout properties.
             """
 
+            if properties is None:
+                properties = { }
+
             props.update(properties)
             props.update(config.button_properties.get(label, { }))
 
@@ -58,19 +62,21 @@
 
                 (idle, hover, sel_idle, sel_hover, disabled) = config.image_buttons[label]
 
-                ui.imagebutton(idle,
-                               hover,
-                               disabled,
-                               hover,
-                               sel_idle,
-                               sel_hover,
-                               disabled,
-                               sel_hover,
-                               clicked=clicked,
-                               style=style.image_button[label],
-                               role=role,
-                               **props)
+                displayable = renpy.ui._imagebutton(
+                    idle,
+                    hover,
+                    disabled,
+                    hover,
+                    sel_idle,
+                    sel_hover,
+                    disabled,
+                    sel_hover,
+                    clicked=clicked,
+                    style=style.image_button[label],
+                    role=role,
+                    **props)
 
+                renpy.ui.implicit_add(displayable)
                 return
 
             button_style = type + "_button"
@@ -82,10 +88,19 @@
             button_style = getattr(style, button_style)[index]
             text_style = getattr(style, text_style)[index]
 
-            ui.button(style=button_style, clicked=clicked, role=role, **props)
-            ui.text(_(label), style=text_style, **config.button_text_properties.get(label, { }))
+            text_properties = config.button_text_properties.get(label, { })
+            button_properties = dict(props)
+            button_properties.update(text_properties)
+            displayable = renpy.ui._textbutton(
+                _(label),
+                clicked=clicked,
+                style=button_style,
+                text_style=text_style,
+                role=role,
+                **button_properties)
+            renpy.ui.implicit_add(displayable)
 
-        def _label_factory(label, type, properties={}, **props):
+        def _label_factory(label, type, properties=None, **props):
             """
             This function is called to create a new label. It can be
             overridden by the user to change how these labels are created.
@@ -97,13 +112,16 @@
             @param properties: This may contain position properties.
             """
 
+            if properties is None:
+                properties = { }
+
             props.update(properties)
             props.update(config.label_properties.get(label, { }))
 
             if label in config.image_labels:
-                ui.image(config.image_labels[label], **props)
+                renpy.ui.implicit_add(renpy.ui._image(config.image_labels[label], **props))
                 return
 
-            style = getattr(store.style, type + "_label")[label]
+            label_style = getattr(store.style, type + "_label")[label]
 
-            ui.text(_(label), style=style, **props)
+            renpy.ui.implicit_add(renpy.text.text.Text(_(label), style=label_style, **props))

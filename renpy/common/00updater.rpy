@@ -122,7 +122,7 @@ init -1500 python in updater:
         # The update was cancelled.
         CANCELLED = "CANCELLED"
 
-        def __init__(self, url, base=None, force=False, public_key=None, simulate=None, add=[], restart=True, check_only=False, confirm=True, patch=True, prefer_rpu=True, size_only=False, allow_empty=False, done_pause=True, allow_cancel=True):
+        def __init__(self, url, base=None, force=False, public_key=None, simulate=None, add=None, restart=True, check_only=False, confirm=True, patch=True, prefer_rpu=True, size_only=False, allow_empty=False, done_pause=True, allow_cancel=True):
             """
             Takes the same arguments as update().
             """
@@ -169,7 +169,7 @@ init -1500 python in updater:
             self.force = force
 
             # Packages to add during the update.
-            self.add = add
+            self.add = list(add) if add is not None else [ ]
 
             # Do we need to restart Ren'Py at the end?
             self.restart = restart
@@ -1006,7 +1006,7 @@ init -1500 python in updater:
         return not not get_installed_packages(base)
 
 
-    def update(url, base=None, force=False, public_key=None, simulate=None, add=[], restart=True, confirm=True, patch=True, prefer_rpu=True, allow_empty=False, done_pause=True, allow_cancel=True, screen="updater"):
+    def update(url, base=None, force=False, public_key=None, simulate=None, add=None, restart=True, confirm=True, patch=True, prefer_rpu=True, allow_empty=False, done_pause=True, allow_cancel=True, screen="updater"):
         """
         :doc: updater
 

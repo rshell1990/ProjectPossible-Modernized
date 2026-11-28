@@ -34,7 +34,7 @@ COMMON_PRIORITIES = [
     ("00layout.rpy", 400, "obsolete.rpy"),
     ("00console.rpy", 320, "developer.rpy"),
     ("_developer/", 310, "developer.rpy"),
-    ("_errorhandling.rpym", 220, "error.rpy"),
+    ("_errorhandling.rpy", 220, "error.rpy"),
     ("00gamepad.rpy", 210, "error.rpy"),
     ("00gltest.rpy", 200, "error.rpy"),
     ("00gallery.rpy", 180, "common.rpy"),

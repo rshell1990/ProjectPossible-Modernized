@@ -50,7 +50,7 @@ init -1500 python:
             __preferences[preference] = [ ]
             __alternatives[preference] = [ ]
 
-        if alternative not in __alternatives:
+        if alternative not in __alternatives[preference]:
             __alternatives[preference].append(alternative)
 
         __preferences[preference].append((alternative, style, property, value))
